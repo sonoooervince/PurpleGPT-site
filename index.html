@@ -3,21 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PurpleGPT</title>
+<title>PurpleGPT — AI in azione</title>
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#12081f;color:#f3eaff;display:grid;place-items:center;min-height:100vh}
-main{max-width:720px;padding:2rem;text-align:center}
-h1{font-size:3rem;margin:.2em 0;color:#c9a7ff}
-p{line-height:1.6;color:#d8ccf5}
+body{margin:0;font-family:system-ui,sans-serif;background:#12081f;color:#f3eaff}
+main{max-width:860px;margin:0 auto;padding:2rem 1rem}
+h1{font-size:2.6rem;color:#c9a7ff;margin:.2em 0}
 .badge{display:inline-block;border:1px solid #7b4dff;border-radius:999px;padding:.3rem .9rem;color:#c9a7ff}
+.term{background:#0a0514;border:1px solid #3b1d6e;border-radius:14px;padding:1rem;min-height:340px;font-family:ui-monospace,monospace;font-size:.95rem;line-height:1.55;white-space:pre-wrap}
+.user{color:#8be9fd}.agent{color:#e6dbff}.tool{color:#b8f7c1}.dim{color:#9a86c8}
+button{background:#7b4dff;color:#fff;border:0;border-radius:10px;padding:.8rem 1.2rem;font-size:1rem;cursor:pointer;margin:.4rem .4rem 0 0}
+button:focus-visible{outline:3px solid #c9a7ff}
+.note{color:#b9a8e0;font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
-<span class="badge">Work in progress</span>
-<h1>PurpleGPT</h1>
-<p>Architettura AI modulare e agente di coding autonomo, con memoria PurpleBrain e modello interno PurpleLM. Indipendente da Ollama, guidato da Vincenzo.</p>
-<p>Core, Memory, Tools, Security: un sistema che impara dai propri errori.</p>
+<span class="badge">Demo interattiva</span>
+<h1>PurpleGPT in azione</h1>
+<p>Agente di coding autonomo con memoria PurpleBrain e modello interno PurpleLM, indipendente da Ollama, guidato da Vincenzo.</p>
+<div class="term" id="term" aria-live="polite"></div>
+<button id="run">▶ Avvia demo agente</button>
+<button id="brain">🧠 Interroga PurpleBrain</button>
+<p class="note">Demo simulata nel browser: il modello vero gira in locale sul PC di Vincenzo. Qui vedi il flusso reale dell'agente: ragiona, usa strumenti sicuri, verifica con i test.</p>
 </main>
+<script>
+const term=document.getElementById('term');
+const lines=[
+['user','Vincenzo: correggi il bug in demo_bug e verifica coi test'],
+['dim','[PurpleEngine] ruolo=coding latency=DEEP temperatura=0.2'],
+['agent','Purple: leggo il workspace e cerco il test che fallisce…'],
+['tool','→ tool list_dir(".")  ✓ 4 file'],
+['tool','→ tool run_command("pytest -q")  ✗ 1 failed: test_somma'],
+['agent','Purple: trovato. La funzione somma sottrae invece di sommare. Correggo solo quella riga.'],
+['tool','→ tool write_file("calcolatrice.py")  ✓ diff: - return a-b  + return a+b'],
+['tool','→ tool run_command("pytest -q")  ✓ 3 passed'],
+['agent','Purple: fatto. Bug corretto, test verdi, nessuna modifica fuori dal workspace.'],
+['dim','[audit] ogni azione registrata · fallback espliciti · niente Ollama']
+];
+const brain=[
+['user','Vincenzo: cosa sappiamo degli errori passati?'],
+['tool','→ brain_retrieval("errore connessione")  ✓ 2 note rilevanti, budget 4000 caratteri'],
+['agent','Purple: da PurpleBrain — "Ollama non raggiungibile: ConnectionRefusedError". Lezione: usare EngineManager interno, già applicata.'],
+['dim','[memoria] sola lettura · il vault non viene mai corrotto']
+];
+let busy=false;
+function play(seq){if(busy)return;busy=true;term.innerHTML='';let i=0;
+ const next=()=>{if(i>=seq.length){busy=false;return}
+  const [cls,text]=seq[i++];const d=document.createElement('div');d.className=cls;term.appendChild(d);
+  let j=0;const tick=()=>{d.textContent=text.slice(0,++j);if(j<text.length)setTimeout(tick,12);else setTimeout(next,260)};tick()};
+ next()}
+document.getElementById('run').onclick=()=>play(lines);
+document.getElementById('brain').onclick=()=>play(brain);
+play(lines);
+</script>
 </body>
 </html>
