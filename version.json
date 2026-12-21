@@ -1,0 +1,18 @@
+{
+  "version": "2.4.1",
+  "tag": "v2.4.1",
+  "asset_url": "https://sonoooervince.github.io/PurpleGPT-site/Purple-Completo.zip.b64",
+  "asset_b64": true,
+  "sha256": "abe5f9e7f53e4a453936c6bc3dea8c8681a641c75d1beb60131be5978a9d78ad",
+  "notes": "Purple v2.4.1: /update senza token GitHub, manifest pubblico con hash.",
+  "parts": [
+    "Purple-Completo.zip.b64.part00",
+    "Purple-Completo.zip.b64.part01",
+    "Purple-Completo.zip.b64.part02",
+    "Purple-Completo.zip.b64.part03",
+    "Purple-Completo.zip.b64.part04",
+    "Purple-Completo.zip.b64.part05",
+    "Purple-Completo.zip.b64.part06",
+    "Purple-Completo.zip.b64.part07"
+  ]
+}
