@@ -1,7 +1,7 @@
-// PurpleGPT-site v2.0 — logica pura della chat reale (testabile).
-// Nessuna simulazione: senza backend configurato la pagina lo dice
-// e non finge risposte. URL + token personale restano SOLO nel
-// localStorage di questo browser; le chiavi provider stanno sul server.
+// PurpleGPT-site v2.1 — logica pura della chat reale (testabile).
+// Nessuna simulazione. Zero secret nel frontend: le chiavi provider
+// stanno SOLO sul server; il token personale vive solo in
+// sessionStorage (muore con la scheda), in localStorage solo l'URL.
 (function (global) {
   "use strict";
   var KEY = "purple-cloud-config-v2";
@@ -17,22 +17,34 @@
     return url;
   }
 
-  function loadConfig(storage) {
+  function loadConfig(storage, session) {
     try {
       var d = JSON.parse(storage.getItem(KEY) || "{}");
-      return {url: d.url || "", token: d.token || "",
+      var tok = "";
+      try { tok = (session || storage).getItem(KEY + "-token") || ""; }
+      catch (e) {}
+      return {url: d.url || "", token: tok,
               memory: !!d.memory, sessionId: d.sessionId || ""};
     } catch (e) { return {url: "", token: "", memory: false, sessionId: ""}; }
   }
 
-  function saveConfig(storage, cfg) {
+  function saveConfig(storage, cfg, session) {
     var out = {url: cfg.url ? normalizeUrl(cfg.url) : "",
                token: String(cfg.token || "").trim(),
                memory: !!cfg.memory,
                sessionId: cfg.sessionId ||
                  ("web-" + Math.random().toString(36).slice(2, 10))};
-    storage.setItem(KEY, JSON.stringify(out));
+    // localStorage: MAI il token. sessionStorage: token di sessione.
+    storage.setItem(KEY, JSON.stringify(
+      {url: out.url, memory: out.memory, sessionId: out.sessionId}));
+    try { (session || storage).setItem(KEY + "-token", out.token); }
+    catch (e) {}
     return out;
+  }
+
+  function providerBadge(provider, model) {
+    return provider ? "\u2601 " + provider + (model ? " \u00b7 " + model : "")
+                    : "\u2605 Purple";
   }
 
   function isConfigured(cfg) { return !!(cfg && cfg.url && cfg.token); }
@@ -122,6 +134,7 @@
              saveConfig: saveConfig, isConfigured: isConfigured,
              statusText: statusText, createSSEParser: createSSEParser,
              buildPayload: buildPayload, streamChat: streamChat,
+             providerBadge: providerBadge,
              checkHealth: checkHealth};
   global.PurpleChat = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
