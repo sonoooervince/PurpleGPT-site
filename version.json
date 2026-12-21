@@ -1,10 +1,10 @@
 {
-  "version": "2.6.1",
-  "tag": "v2.6.1",
+  "version": "2.6.2",
+  "tag": "v2.6.2",
   "asset_url": "https://sonoooervince.github.io/PurpleGPT-site/Purple-Completo.zip.b64",
   "asset_b64": true,
-  "sha256": "bcdeebe8f479b241a3690015f6d7fffd73cb9eb101d487a43f6ad83ca67c578b",
-  "notes": "Purple v2.6.1: kernel Windows gcc/clang MinGW, fallback numpy dichiarato, modello da config rispettato.",
+  "sha256": "39489c81bb759e507b61d7cce748b03e4d8f6c5d96074d0308c3bbd45a61d3f5",
+  "notes": "Purple v2.6.2 review Claude: dimensioni kernel, download confermato+SHA, config robusta, cache arch, race build, threads quota.",
   "parts": [
     "Purple-Completo.zip.b64.part00",
     "Purple-Completo.zip.b64.part01",
