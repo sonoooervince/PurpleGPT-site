@@ -1,10 +1,10 @@
 {
-  "version": "2.5.0",
-  "tag": "v2.5.0",
+  "version": "2.6.0",
+  "tag": "v2.6.0",
   "asset_url": "https://sonoooervince.github.io/PurpleGPT-site/Purple-Completo.zip.b64",
   "asset_b64": true,
-  "sha256": "e2c40c3540b39bd1d01e4fa6988eb82b5237ec98f90c127e65c62cfa63086e0c",
-  "notes": "Purple v2.5: kernel C quantizzato nostro, motore veloce, niente Groq.",
+  "sha256": "e66a93ed2161f1d1e6d990700e45827502d6797361f4de4e00d6ff9d80658fcc",
+  "notes": "Purple v2.6: reazioni immediate, kernel C int8, /skill.",
   "parts": [
     "Purple-Completo.zip.b64.part00",
     "Purple-Completo.zip.b64.part01",
@@ -13,6 +13,8 @@
     "Purple-Completo.zip.b64.part04",
     "Purple-Completo.zip.b64.part05",
     "Purple-Completo.zip.b64.part06",
-    "Purple-Completo.zip.b64.part07"
+    "Purple-Completo.zip.b64.part07",
+    "Purple-Completo.zip.b64.part08",
+    "Purple-Completo.zip.b64.part09"
   ]
 }
