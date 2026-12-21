@@ -1,10 +1,10 @@
 {
-  "version": "2.6.0",
-  "tag": "v2.6.0",
+  "version": "2.6.1",
+  "tag": "v2.6.1",
   "asset_url": "https://sonoooervince.github.io/PurpleGPT-site/Purple-Completo.zip.b64",
   "asset_b64": true,
-  "sha256": "e66a93ed2161f1d1e6d990700e45827502d6797361f4de4e00d6ff9d80658fcc",
-  "notes": "Purple v2.6: reazioni immediate, kernel C int8, /skill.",
+  "sha256": "bcdeebe8f479b241a3690015f6d7fffd73cb9eb101d487a43f6ad83ca67c578b",
+  "notes": "Purple v2.6.1: kernel Windows gcc/clang MinGW, fallback numpy dichiarato, modello da config rispettato.",
   "parts": [
     "Purple-Completo.zip.b64.part00",
     "Purple-Completo.zip.b64.part01",
