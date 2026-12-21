@@ -1,10 +1,10 @@
 {
-  "version": "2.4.1",
-  "tag": "v2.4.1",
+  "version": "2.5.0",
+  "tag": "v2.5.0",
   "asset_url": "https://sonoooervince.github.io/PurpleGPT-site/Purple-Completo.zip.b64",
   "asset_b64": true,
-  "sha256": "abe5f9e7f53e4a453936c6bc3dea8c8681a641c75d1beb60131be5978a9d78ad",
-  "notes": "Purple v2.4.1: /update senza token GitHub, manifest pubblico con hash.",
+  "sha256": "e2c40c3540b39bd1d01e4fa6988eb82b5237ec98f90c127e65c62cfa63086e0c",
+  "notes": "Purple v2.5: kernel C quantizzato nostro, motore veloce, niente Groq.",
   "parts": [
     "Purple-Completo.zip.b64.part00",
     "Purple-Completo.zip.b64.part01",
